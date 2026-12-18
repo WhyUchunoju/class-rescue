@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>クラスメイトを救え</title>
-<meta name="claude:search" content="小学校の2年2組に入ってきた黒い覆面のテロリストを、生徒の主人公が一人称視点で撃退する3Dアクションゲーム。スティックで移動、画面をなぞって向きを変え、パンチとガードで戦う。全20ステージとラスボス、星3つの評価つき。スマホ横画面向けのブラウザゲーム、FPS、school defense first-person brawler game。">
+<meta name="claude:search" content="小学校の2年2組に入ってきた黒い覆面のテロリストを、生徒の主人公が一人称視点で撃退する3Dアクションゲーム。スティックで移動、画面をなぞって向きを変え、パンチとガードで戦う。全15ステージとラスボス、星3つの評価つき。スマホ横画面向けのブラウザゲーム、FPS、school defense first-person brawler game。">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Reggae+One&family=Yusei+Magic&display=swap">
@@ -27,6 +27,9 @@ svg.st{width:1em;height:1em;fill:none;stroke:rgba(246,244,230,.55);stroke-width:
 
 <!-- ゲーム画面 -->
 <style>
+#endk{position:absolute;inset:0;display:none;z-index:30;touch-action:none;cursor:pointer}#endk.on{display:block}#endk i{position:absolute;right:14px;bottom:10px;font-style:normal;font-size:13px;color:#fff;opacity:.75;text-shadow:0 1px 3px #000,0 0 3px #000}
+#endc{position:absolute;left:0;right:0;bottom:17%;text-align:center;font-size:clamp(20px,5.4vh,34px);color:#fff;letter-spacing:.06em;text-shadow:0 2px 0 #e0457b,0 0 10px #ff8fb6,0 0 4px #000;opacity:0;pointer-events:none}#endc.go{animation:ec 3.4s both}@keyframes ec{0%{opacity:0;transform:scale(.8)}12%{opacity:1;transform:scale(1.06)}20%,85%{opacity:1;transform:scale(1)}100%{opacity:0}}
+#endf{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .9s}#endf.on{opacity:1}
 #hud{position:absolute;inset:0;display:none;touch-action:none;color:#fff}#hud.on{display:block}
 #hud.off>:is(#aim,#stick,.ab,#tc,#coach),#hud.off .tag{display:none!important}
 #tl{position:absolute;left:var(--L);top:var(--T);width:min(250px,44vw);pointer-events:none}
@@ -90,7 +93,8 @@ svg.st{width:1em;height:1em;fill:none;stroke:rgba(246,244,230,.55);stroke-width:
 #tap{position:absolute;left:0;right:0;bottom:calc(var(--B) + 5vh);font-size:clamp(20px,5vmin,30px);text-shadow:0 2px 5px #000,0 0 3px #000;animation:bl 1.7s infinite}@keyframes bl{0%,100%{opacity:1}55%{opacity:.35}}
 #title small{position:absolute;left:0;right:0;bottom:calc(var(--B) + .6vh);font-size:13px;opacity:.85;text-shadow:0 1px 3px #000}
 </style>
-<div id="title" class="scr on"><h1 class="big"><span>クラスメイトを</span><span>救え</span></h1><p>2年2組の教室に、黒い覆面のテロリストが入ってきた。</p><div id="tap">読みこみ中…</div><small>スマホは横向きがおすすめ</small></div>
+<div id="endk"><div id="endc"></div><div id="endf"></div><i>タップでスキップ</i></div>
+<div id="title" class="scr on"><h1 class="big"><span>クラスメイトを</span><span>救え</span></h1><p>教室に、黒い覆面のテロリストが入ってきた。</p><div id="tap">読みこみ中…</div><small>スマホは横向きがおすすめ</small></div>
 
 <!-- ステージ選択 -->
 <style>
@@ -105,7 +109,7 @@ svg.st{width:1em;height:1em;fill:none;stroke:rgba(246,244,230,.55);stroke-width:
 #grid em{font:400 30px/1 "Reggae One",sans-serif;display:flex;justify-content:space-between;align-items:flex-start}
 #grid em i{display:flex;gap:1px;font-size:20px}#grid strong{font-weight:400;font-size:16px;line-height:1.25;margin-top:6px}#grid span{font-size:13px;line-height:1.35;opacity:.82;margin-top:2px}
 #grid mark{position:static;background:none;color:#bfe3ff;font-size:13px;margin-top:auto}
-#grid .boss{grid-column:1/-1;background:#4a0f16;border-color:#ff6a58;min-height:84px}#grid .boss em{font-size:26px}#grid .lock{background:rgba(0,0,0,.22);border-style:dashed;border-color:rgba(246,244,230,.4);cursor:default}
+#grid .boss{grid-column:1/-1;background:#4a0f16;border-color:#ff6a58;min-height:84px}#grid .boss em{font-size:26px}#grid .boss small{display:block;font-size:12px;opacity:.85;margin-top:3px}#grid .lock{background:rgba(0,0,0,.22);border-style:dashed;border-color:rgba(246,244,230,.4);cursor:default}
 @media (max-width:760px){#grid{grid-template-columns:repeat(4,minmax(0,1fr))}}@media (max-width:560px){#grid{grid-template-columns:repeat(2,minmax(0,1fr))}#sel header{flex-wrap:wrap;gap:8px}#sel h2{font-size:24px;order:-1;flex:0 0 100%}#tot{flex:1}.ch{padding:0 12px}}
 </style>
 <div id="sel" class="scr"><header><button class="ch" id="bk" aria-label="タイトルにもどる">もどる</button><h2>ステージをえらぶ</h2><div id="tot"></div><button class="ch" id="mb">メニュー</button><claude-share style="--claude-color:#f6f4e6;--claude-background:transparent;--claude-radius:10px;--claude-height:44px"></claude-share></header><div id="grid"></div></div>
@@ -238,6 +242,7 @@ const sfx = {
   warn() { [0, .22, .44].forEach(a => tone(740, .16, 'square', .09, 620, a)); },
   slam() { noise(.6, 1, 500, 'lowpass', 50); tone(70, .6, 'square', .4, 25); },
   ui() { tone(880, .07, 'triangle', .14, 1100); },
+  love() { tone(660, .22, 'sine', .2, 990); tone(990, .3, 'sine', .18, 1480, .1); tone(1320, .35, 'triangle', .1, 1760, .2); },
   star(i) { bell([784, 988, 1318][i] || 784, 0, .2); },
   chime() { const n = [659, 523, 587, 392, 392, 587, 659, 523]; n.forEach((f, i) => bell(f, i * .46 + (i > 3 ? .35 : 0), .13)); },
   lose() { [392, 349, 311, 262].forEach((f, i) => tone(f, .5, 'triangle', .16, 0, i * .28)); }
@@ -321,9 +326,16 @@ function buildWorld(scene) {
     const g = new Geo(); g.bb(-.8, .8, 0, 2.1, -.03, .03, 0xd7b98a); g.bb(-.55, .55, 1.05, 1.85, -.04, .04, 0xbfe0ea); g.bb(-.8, .8, 0, .3, -.035, .035, 0xa9824e); g.bb(.6, .68, .95, 1.25, -.05, .05, 0x6b5233);
     const m = new THREE.Mesh(g.build(), matVC); m.position.set(d.x, 4, -4.1); scene.add(m); world.doors[k] = { m, x0: d.x, o: 0, want: 0, dir: k === 'f' ? 1 : -1 };
   }
-  // 学級札
-  const plate = (t, x) => tx(tex(128, 64, c => { c.fillStyle = '#fffdf4'; c.fillRect(0, 0, 128, 64); c.fillStyle = '#23352c'; c.font = '34px ' + HAND; c.textAlign = 'center'; c.fillText(t, 64, 44); }, 1), .7, .35, x, 6.75, -4.12, PI);
-  plate('2年2組', -2.1); plate('2年1組', -12); plate('2年3組', 8);
+  // 学級札（ドアの外・上のほうから廊下へつき出す）
+  const sign = (t, x) => {
+    const g = new Geo(); g.bb(x - .03, x + .03, 6.38, 6.92, -5.14, -4.1, 0x8a5a2e); g.bb(x - .02, x + .02, 6.42, 6.88, -5.1, -4.12, 0xe9d9b4);
+    g.bb(x - .025, x + .025, 6.93, 6.98, -5.14, -4.06, 0x555a60); for (const z of [-4.25, -5.05]) g.bb(x - .012, x + .012, 6.92, 6.98, z - .012, z + .012, 0x555a60);
+    g.bb(x - .09, x + .09, 6.86, 7.06, -4.1, -4.06, 0x555a60);
+    const m = new THREE.Mesh(g.build(), matVC), grp = new THREE.Group(), P0 = new THREE.Vector3(x, 6.65, -4.1); grp.position.copy(P0); grp.scale.setScalar(.9); scene.add(grp); m.position.copy(P0).negate(); grp.add(m);
+    const t0 = tex(128, 64, c => { c.fillStyle = '#fffdf4'; c.fillRect(0, 0, 128, 64); c.fillStyle = '#23352c'; c.font = '34px ' + HAND; c.textAlign = 'center'; c.fillText(t, 64, 44); }, 1);
+    for (const q of [tx(t0, .96, .44, x + .031, 6.65, -4.62, PI / 2), tx(t0, .96, .44, x - .031, 6.65, -4.62, -PI / 2)]) { q.position.sub(P0); grp.add(q); }
+  };
+  sign('2年2組', -3.6); sign('2年1組', -13.6); sign('2年3組', 6.4);
 
   /* --- 黒板がわ（西の壁） --- */
   S.bb(-4.99, -4.93, 4.88, 6.38, -2.75, 2.75, 0x8f6233);
@@ -652,6 +664,27 @@ const teacherBody = () => cached('tc', () => {
 });
 const teacherArm = () => cached('tca', () => { const g = new Geo(); g.cyl(.062, .052, .3, 0, -.14, 0, 0x2a6bb5, 8); g.cyl(.052, .044, .26, 0, -.4, 0, 0x2a6bb5, 8); g.box(.125, .2, .02, 0, -.14, 0, 0xffffff, 0, PI / 2); g.sph(.05, 0, -.56, 0, SKIN[1], 1, 1, 1, 0, 0, 0, 8, 6); return g.build(); });
 const teacherLeg = () => cached('tcl', () => { const g = new Geo(); g.cyl(.09, .07, .42, 0, -.2, 0, 0x234f88, 8); g.cyl(.07, .065, .34, 0, -.56, 0, 0x234f88, 8); g.box(.11, .1, .24, 0, -.8, .04, 0xf2f2f2); return g.build(); });
+/* 保健の先生（白衣の女性） */
+const nurseBody = () => cached('nu', () => {
+  const g = new Geo(), C = 0xfdfdfd, h = 0x4a2a1c, P = 0xf29ab8;
+  g.cyl(.2, .22, .46, 0, .86, 0, C, 12); g.cyl(.19, .17, .3, 0, 1.1, 0, C, 12); g.box(.4, .34, .23, 0, 1.2, 0, C); g.sph(.2, 0, 1.36, 0, C, 1.12, .5, .68);
+  g.box(.1, .4, .012, 0, 1.17, .122, P); g.box(.03, .4, .236, .0, 1.17, 0, 0xe9edf2); for (const s of [-1, 1]) g.box(.03, .4, .238, s * .12, 1.17, 0, 0xe3e8ee);
+  g.box(.075, .02, .012, .12, 1.3, .126, 0xe8413c); g.box(.02, .075, .012, .12, 1.3, .126, 0xe8413c);
+  g.cyl(.06, .07, .1, 0, 1.44, 0, SKIN[1], 8); g.sph(.155, 0, 1.6, 0, SKIN[1], .95, 1.12, 1, 0, 0, 0, 16, 12);
+  for (const s of [-1, 1]) { g.sph(.018, s * .055, 1.615, .142, 0x1d1512, .9, 1.3, .6, 0, 0, 0, 7, 5); g.box(.062, .014, .012, s * .057, 1.672, .142, h, 0, 0, s * -.16); g.sph(.035, s * .15, 1.59, 0, SKIN[1], .5, 1, 1, 0, 0, 0, 6, 5); g.sph(.03, s * .088, 1.565, .13, 0xf6a6a6, 1, .6, .4, 0, 0, 0, 6, 4); }
+  g.box(.07, .014, .012, 0, 1.532, .143, 0xd9505a); g.sph(.168, 0, 1.655, -.028, h, 1.02, 1, 1.05, -.15, 0, 0, 14, 9); g.sph(.17, 0, 1.69, .02, h, 1, .55, 1, .25, 0, 0, 12, 6);
+  g.sph(.075, 0, 1.58, -.19, h, .9, 1.9, .9, 0, 0, 0, 8, 6); g.sph(.04, 0, 1.7, -.17, P, 1, .7, 1, 0, 0, 0, 6, 5);
+  g.box(.16, .05, .03, 0, 1.755, .09, 0xffffff); g.box(.035, .035, .012, 0, 1.755, .108, 0xe8413c);
+  return g.build();
+});
+const nurseArm = () => cached('nua', () => { const g = new Geo(); g.cyl(.062, .052, .3, 0, -.14, 0, 0xfdfdfd, 8); g.cyl(.052, .044, .26, 0, -.4, 0, 0xfdfdfd, 8); g.sph(.05, 0, -.56, 0, SKIN[1], 1, 1, 1, 0, 0, 0, 8, 6); return g.build(); });
+const nurseLeg = () => cached('nul', () => { const g = new Geo(); g.cyl(.075, .06, .42, 0, -.2, 0, SKIN[1], 8); g.cyl(.06, .055, .34, 0, -.56, 0, SKIN[1], 8); g.box(.1, .09, .23, 0, -.8, .04, 0xffffff); return g.build(); });
+function makeNurse() { const r = rig(nurseBody(), nurseArm(), nurseLeg(), 1.37, .86, .24, .09); r.g.scale.setScalar(.99); return r; }
+const heartTex = () => cached('ht', () => tex(128, 128, c => {
+  c.translate(64, 64); c.beginPath(); c.moveTo(0, 38); c.bezierCurveTo(-62, -2, -36, -50, 0, -20); c.bezierCurveTo(36, -50, 62, -2, 0, 38); c.closePath();
+  const gr = c.createRadialGradient(-16, -20, 4, 0, 0, 56); gr.addColorStop(0, '#ff9ec0'); gr.addColorStop(1, '#ee2f6a'); c.fillStyle = gr; c.fill(); c.lineWidth = 5; c.strokeStyle = '#ffffff'; c.stroke();
+  c.fillStyle = 'rgba(255,255,255,.7)'; c.beginPath(); c.ellipse(-26, -22, 9, 5, -.7, 0, TAU); c.fill();
+}));
 /* さすまた（学校に置いてある防犯用の道具） */
 const sasuGeo = () => cached('sas', () => { const g = new Geo(); g.cyl(.018, .018, 1.9, 0, 0, 0, 0xd0d6da, 8, PI / 2); const t = new THREE.TorusGeometry(.26, .018, 6, 14, PI); g.add(t, 0xf2c62e, 0, 0, 1.22, PI / 2, 0, PI); g.box(.05, .05, .3, 0, 0, -.5, 0x222222); g.box(.05, .05, .3, 0, 0, .2, 0x222222); return g.build(); });
 
@@ -718,10 +751,10 @@ const ET = {
   fist:    { n: '素手', hp: 6, spd: 2.5, dmg: 7, reach: 1.45, wind: .62, rec: .95, kid: .3 },
   baton:   { n: '警棒', hp: 8, spd: 2.7, dmg: 11, reach: 1.85, wind: .6, rec: .9, kid: .2, w: 'baton' },
   runner:  { n: '俊足', hp: 5, spd: 4.2, dmg: 6, reach: 1.4, wind: .42, rec: .75, kid: .8, lean: 1 },
-  shield:  { n: '盾', hp: 8, spd: 2.2, dmg: 9, reach: 1.5, wind: .66, rec: 1.15, kid: .1, shield: 5, w: 'baton' },
+  shield:  { n: '盾', hp: 8, spd: 2.2, dmg: 9, reach: 1.5, wind: .66, rec: 1.15, kid: .1, shield: 1, w: 'baton' },
   pistol:  { n: '拳銃', hp: 6, spd: 2.5, dmg: 9, gun: 'pistol', range: 15, aim: .95, burst: 1, rec: 1.5, kid: 0 },
   rifle:   { n: '連射銃', hp: 9, spd: 2.4, dmg: 5, gun: 'rifle', range: 20, aim: 1.05, burst: 5, rec: 2.1, kid: 0 },
-  heavy:   { n: '大男', hp: 30, spd: 2.0, dmg: 20, reach: 2.1, wind: 1.05, rec: 1.5, kid: 0, poise: 7, slam: 2.5, scale: 1.28, wide: 1.2, w: 'club' },
+  heavy:   { n: '大男', hp: 24, spd: 2.0, dmg: 20, reach: 2.1, wind: 1.05, rec: 1.5, kid: 0, poise: 7, slam: 2.5, scale: 1.28, wide: 1.2, w: 'club' },
   elite:   { n: '精鋭', hp: 13, spd: 3.3, dmg: 11, reach: 1.75, wind: .42, rec: .6, kid: .15, poise: 3, dodge: .4, w: 'baton' },
   captain: { n: '隊長', hp: 50, spd: 3.1, dmg: 13, reach: 1.85, wind: .48, rec: .7, kid: 0, poise: 6, dodge: .25, gun: 'pistol', range: 14, aim: .8, burst: 3, scale: 1.1, bar: '隊長' },
   boss:    { n: 'ボス', hp: 140, spd: 2.7, dmg: 12, reach: 2.2, wind: .62, rec: .85, kid: 0, poise: 14, gun: 'rifle', range: 20, aim: 1.05, burst: 6, slam: 2.7, scale: 1.42, wide: 1.1, bar: 'テロリストのボス' }
@@ -731,19 +764,22 @@ const CODE = { F: 'fist', B: 'baton', R: 'runner', S: 'shield', P: 'pistol', A: 
    敵は全員、教室の前のドアの外からあらわれる。ステージ数は12 + ラスボス */
 const REINF_T = 12;
 const STAGES = [
-  { n: '突然の侵入者', sub: '素手の敵が 1人', a: 'F' },
-  { n: 'ふたり組', sub: '素手の敵が 2人', a: 'FF' },
-  { n: '三人の影', sub: '素手の敵が 3人', a: 'FFF' },
-  { n: '増援が来る', sub: '3人 → 時間差で 5人', milk: ['wagon'], tip: 1, a: 'FFF', b: 'FFFFF' },
-  { n: '先生も戦う', sub: '警棒を持った敵があらわれる', ally: 1, milk: ['wagon'], a: 'BFF', b: 'BBFF' },
-  { n: '走ってくるやつら', sub: '足の速い敵が友だちをねらう', milk: ['wagon'], hunt: 1, a: 'FRR', b: 'RRRFF' },
-  { n: 'かたい盾', sub: '盾は正面から打ちぬけない', milk: ['wagon', 'dai'], a: 'FSF', b: 'SFSB' },
-  { n: '夕方の銃声', sub: '拳銃の敵が遠くから撃ってくる', sky: 'sunset', ally: 1, milk: ['wagon', 'dai'], a: 'PFF', b: 'BPBP' },
-  { n: '大男', sub: '赤い輪の中にいると、ふきとばされる', sky: 'sunset', milk: ['wagon', 'dai'], a: 'BFB', b: 'HRRP' },
-  { n: '連射銃の男', sub: '撃たれはじめたらガードか物かげ', sky: 'night', ally: 1, milk: ['wagon', 'dai', 'desk'], a: 'EBF', b: 'AAEPB' },
-  { n: '隊長あらわる', sub: '盾のうしろから撃つ強敵と隊長', sky: 'storm', milk: ['wagon', 'dai', 'desk'], dm: .65, hpm: .9, a: 'SPB', b: 'CHSEP' },
-  { n: '総攻撃', sub: '16人の増援が、いっせいに押しよせる', sky: 'crimson', ally: 1, milk: ['wagon', 'dai', 'desk'], dm: .33, hpm: .65, atk: 3, a: 'BRE', b: 'CHSSEEEARRRBBBFF' },
-  { n: 'ラスボス', sub: 'テロリストのボスを撃退しろ', sky: 'crimson', ally: 1, boss: 1, milk: ['wagon', 'dai', 'desk'], a: 'BBF', b: 'XF' }
+  { n: '突然の侵入者', sub: '', a: 'F' },
+  { n: 'ふたり組', sub: '', a: 'FF' },
+  { n: '三人の影', sub: '', a: 'FFF' },
+  { n: '増援が来る', sub: '', milk: ['wagon'], tip: 1, a: 'FFF', b: 'FFFFF' },
+  { n: '先生も戦う', sub: '警棒の敵', ally: 1, milk: ['wagon'], a: 'BFF', b: 'BBFF' },
+  { n: '走ってくるやつら', sub: '足の速い敵', milk: ['wagon'], hunt: 1, a: 'FRR', b: 'RRRFF' },
+  { n: 'かたい盾', sub: '盾の敵', milk: ['wagon', 'dai'], a: 'FSF', b: 'SFSB' },
+  { n: '夕方の銃声', sub: '拳銃の敵', sky: 'sunset', ally: 1, milk: ['wagon', 'dai'], a: 'PFF', b: 'BPBP' },
+  { n: '大男', sub: '', sky: 'sunset', milk: ['wagon', 'dai'], a: 'BFB', b: 'HRRP' },
+  { n: '連射銃の男', sub: '', sky: 'night', ally: 1, milk: ['wagon', 'dai', 'desk'], a: 'EBF', b: 'AAEPB' },
+  { n: '隊長あらわる', sub: '隊長', sky: 'storm', milk: ['wagon', 'dai', 'desk'], dm: .65, hpm: .9, a: 'SPB', b: 'CHSEP' },
+  { n: '総攻撃', sub: '増援16人', sky: 'crimson', ally: 1, milk: ['wagon', 'dai', 'desk'], dm: .33, hpm: .65, atk: 3, a: 'BRE', b: 'CHSSEEEARRRBBBFF' },
+  { n: '鉄の壁', sub: '精鋭と隊長', sky: 'storm', ally: 1, milk: ['wagon', 'dai', 'desk'], dm: .3, hpm: .62, atk: 3, a: 'CRE', b: 'CHSSEEAARRRBBFF' },
+  { n: '隊長たちの夜', sub: '隊長2人', sky: 'night', milk: ['wagon', 'dai', 'desk'], dm: .31, hpm: .64, atk: 3, a: 'CSE', b: 'CHHSEEEAAPRRRBB' },
+  { n: '最後のとりで', sub: '大部隊', sky: 'crimson', ally: 1, milk: ['wagon', 'dai', 'desk'], dm: .32, hpm: .66, atk: 3, a: 'CEEH', b: 'CHSSEEAAAPPRRRBB' },
+  { n: 'ラスボス', sub: 'ボス戦', sky: 'crimson', ally: 1, boss: 1, milk: ['wagon', 'dai', 'desk'], dm: .36, hpm: .7, atk: 3, a: 'EEHRRP', b: 'XCCHSSEEEAAPPRR' }
 ];
 const NSTAGE = STAGES.length - 1;
 for (const S of STAGES) S.waves = [{ s: S.a }, ...(S.b ? [{ s: S.b, gap: REINF_T }] : [])];
@@ -844,6 +880,7 @@ function initFx() {
   for (let i = 0; i < 42; i++) { const s = new THREE.Sprite(new THREE.SpriteMaterial({ transparent: true, depthWrite: false })); s.visible = false; scene.add(s); fxs.push({ s, t: 0, l: 0 }); }
   for (let i = 0; i < 14; i++) { const m = new THREE.Mesh(new THREE.BoxGeometry(.03, .03, 1), new THREE.MeshBasicMaterial({ color: 0xfff0a8, transparent: true, depthWrite: false })); m.visible = false; scene.add(m); tracers.push({ m, t: 0 }); }
   for (let i = 0; i < 9; i++) { const s = new THREE.Sprite(new THREE.SpriteMaterial({ transparent: true, depthTest: false, depthWrite: false })); s.visible = false; s.renderOrder = 20; scene.add(s); bubbles.push({ s, t: 0, o: null }); }
+  initHearts();
 }
 let fxi = 0, tri = 0;
 function fx(k, x, y, z, size, life = .3, vy = 0, col) {
@@ -866,7 +903,7 @@ const shake = v => { if (!CALM) G.shake = Math.max(G.shake, v); };
 /* --- ステージの準備 --- */
 function clearStage() {
   for (const e of [...G.enemies, ...G.kids]) scene.remove(e.m.g); for (const p of G.picks) scene.remove(p.m); for (const s of G.shots) scene.remove(s.m); for (const e of G.enemies) if (e.ring) scene.remove(e.ring);
-  for (const f of fxs) f.s.visible = false; for (const b of bubbles) { b.s.visible = false; b.t = 0; b.o = null; } for (const t of tracers) t.m.visible = false;
+  for (const f of fxs) f.s.visible = false; for (const b of bubbles) { b.s.visible = false; b.t = 0; b.o = null; } for (const t of tracers) t.m.visible = false; for (const h of hearts) h.s.visible = false; if (NU) NU.m.g.visible = false; G.end = null; { const k = $('endk'); if (k) { k.classList.remove('on'); $('endf').classList.remove('on'); $('endc').classList.remove('go'); } }
   G.boss = null; G.enemies = []; G.kids = []; G.picks = []; G.shots = []; G.queue = []; fields.clear();
 }
 function setSky(k) {
@@ -878,7 +915,7 @@ function setSky(k) {
 const DX = [-1.9, -.35, 1.2, 2.75], DZ = [-2.35, -.8, .75, 2.3], HC = { x: 3.8, z: 1.4 };   // HC: 敵が入ってきたら友だちが集まる教室のすみ
 function setupStage(n, title) {
   clearStage(); const S = STAGES[n]; G.n = n; G.S = S; G.t = 0; G.wave = -1; G.gap = 0; G.ts = 1; G.shake = 0; G.kills = 0; G.k1 = null; G.freed = 0; G.hits = 0; G.phase = 'intro'; G.introT = 0; G.waveT = 0; G.total = 0; G.specT = 0; G.gateMsg = -9; G.done = 0; G.warned = 0;
-  G.lv = S.boss ? 20 : n * 19 / 11; G.dm = (1 + G.lv * .012) * (S.dm || 1); G.maxAtk = S.atk || (n < 3 ? 1 : G.lv < 11 ? 2 : 3);
+  G.lv = S.boss ? 26 : n * 19 / 11; G.dm = (1 + G.lv * .012) * (S.dm || 1); G.maxAtk = S.atk || (n < 3 ? 1 : G.lv < 11 ? 2 : 3);
   setSky(S.sky || 'day');
   Object.assign(P, { x: 3.62, y: 4, z: 2.35, vy: 0, yaw: 0, pitch: -.02, hp: 100, max: 100, gd: 100, gB: 0, guarding: false, gT: -9, cd: 0, combo: 0, lastP: -9, w: 'fist', ammo: { pistol: 0, rifle: 0 }, stun: 0, inv: 0, kx: 0, kz: 0, anim: null, hitAt: 0, bob: 0, camY: 4, dead: 0, air: false, stepT: 0, roll: 0, fired: -9 });
   P.yaw = Math.atan2(DOOR_F.x - P.x, DOOR_F.z - P.z);
@@ -911,7 +948,7 @@ function spawnWave(i) {
 }
 const alive = () => G.enemies.reduce((a, e) => a + (e.st !== 'down' ? 1 : 0), 0) + G.queue.length;
 function spawnEnemy(q) {
-  const T = ET[q.type], e = { type: q.type, T, m: makeTerror(q.type), hp: T.hp * (1 + (T.bar ? 0 : G.lv * .012)) * (T.bar ? 1 : G.S.hpm || 1), r: .3 * (T.wide || 1) * (T.scale || 1), y: 4, vy: 0, yaw: 0, st: 'go', t: 0, ph: rnd(TAU), kx: 0, kz: 0, climb: false, think: 0, cd: rnd(.3, .9), h: 1.8 * (T.scale || 1), hunt: Math.random() < T.kid, mad: 0, poise: T.poise || 0, sh: T.shield || 0, side: Math.random() < .5 ? 1 : -1, spd: T.spd * 1.09 * 1.11 * 1.04 * rnd(.94, 1.06) * (1 + G.lv * .006), stuck: 0, px: 0, pz: 0, fl: 0, vault: 0, at: q.at, burst: 0 };
+  const T = ET[q.type], e = { type: q.type, T, m: makeTerror(q.type), hp: T.hp * (1 + (T.bar ? 0 : G.lv * .012)) * (T.bar ? 1 : G.S.hpm || 1), r: .3 * (T.wide || 1) * (T.scale || 1), y: 4, vy: 0, yaw: 0, st: 'go', t: 0, ph: rnd(TAU), kx: 0, kz: 0, climb: false, think: 0, cd: rnd(.3, .9), h: 1.8 * (T.scale || 1), hunt: Math.random() < T.kid, mad: 0, poise: T.poise || 0, sh: T.shield || 0, side: Math.random() < .5 ? 1 : -1, spd: T.spd * 1.09 * 1.11 * 1.04 * .96 * rnd(.94, 1.06) * (1 + G.lv * .006), stuck: 0, px: 0, pz: 0, fl: 0, vault: 0, at: q.at, burst: 0 };
   e.max = e.hp; const j = q.j; e.jump = Math.random() < .5; if (G.S && G.S.hunt && q.type === 'runner') e.hunt = true;
   if (q.at === 'front') { const c = j / 3 | 0, x0 = q.first ? DOOR_F.x : G.far && !q.call ? -11.5 : -6.4; e.x = Math.max(-14.4, x0 - c * .85 - (j % 3) * .2); e.z = -4.85 - (j % 3) * .75; e.yaw = q.first ? 0 : PI / 2; }
   if (T.slam) { e.ring = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.MeshBasicMaterial({ map: ringTex(), transparent: true, depthWrite: false })); e.ring.rotation.x = -PI / 2; e.ring.visible = false; scene.add(e.ring); }
@@ -936,7 +973,7 @@ function hitEnemy(e, dmg, src, dx, dz, kb = 2.4) {
   e.kx = dx * kb; e.kz = dz * kb; e.st = 'stun'; e.t = 0; e.stun = dmg > 1.5 ? st + .25 : st; if (!e.T.poise && src === 'punch' && G.n > 2 && e.ch >= 3) { e.ch = 0; e.back = 1; } return true;
 }
 function downEnemy(e, dx, dz, kb) {
-  e.st = 'down'; e.t = 0; e.kx = dx * (kb + 2.4); e.kz = dz * (kb + 2.4); e.vy = 2.6; e.air = true; e.y += .05; e.bar[0].visible = e.bar[1].visible = false; if (e.ring) e.ring.visible = false; G.kills++; if (G.k1 == null) G.k1 = G.t; sfx.heavy(); fx('star', e.x, e.y + 1.2, e.z, 1.7, .35);
+  e.st = 'down'; e.t = 0; e.kx = dx * (kb + 2.4); e.kz = dz * (kb + 2.4); e.vy = 2.6; e.air = true; e.y += .05; e.bar[0].visible = e.bar[1].visible = false; if (e.ring) e.ring.visible = false; G.kills++; if (G.k1 == null && G.wave === 0 && !alive()) G.k1 = G.t; sfx.heavy(); fx('star', e.x, e.y + 1.2, e.z, 1.7, .35);
   if (G.boss === e) G.boss = null; 
   if (G.phase === 'fight' && !alive() && G.wave >= G.S.waves.length - 1) { G.phase = 'win'; G.t2 = 0; G.ts = .28; AU.bgm = 0; } return true;
 }
@@ -1157,6 +1194,7 @@ function upDesks(dt) {
 }
 function update(dt) {
   G.t += dt; if (G.stop > 0) { G.stop -= dt; return; }
+  if (G.phase === 'ending') { upEnding(dt); return; }
   if (G.phase === 'intro') { G.introT += dt; G.holdE -= dt; if (G.introT > .3 && !world.doors.f.want) { world.doors.f.want = 1; sfx.door(); sfx.alarm(); shake(.4); for (let i = 0; i < 6; i++) fx('puff', -3.6 + rnd(-.7, .7), 4.2 + rnd(1.4), -3.8, 1.2, .5); } if (G.introT > 1.6) { G.phase = 'fight'; AU.bgm = G.S.boss ? 3 : 2; } }
   for (const q of G.queue) q.d -= dt; for (let i = 0; i < G.queue.length; i++) if (G.queue[i].d <= 0 && G.enemies.length < 16) { spawnEnemy(G.queue[i]); G.queue.splice(i--, 1); }
   upPlayer(dt); for (const e of G.enemies) upEnemy(e, dt); G.enemies = G.enemies.filter(e => !e.gone); for (const k of G.kids) upKid(k, dt); upShots(dt); upDesks(dt); upFx(dt);
@@ -1169,7 +1207,7 @@ function update(dt) {
       if (nx.t) { if (nx.t - G.waveT < 5 && !G.warned) { G.warned = 1; sfx.warn(); sub('まもなく増援が来る！', 3); } if (!G.gap) G.gap = G.t + nx.t - G.waveT; if (G.waveT > nx.t) spawnWave(G.wave + 1); }
       else if (a === 0) { if (!G.gap) { G.gap = G.t + nx.gap; AU.bgm = 1; for (const k of G.kids) if (k.st === 'caught') freeKid(k); if (G.lv >= 14 && !G.picks.some(p => p.k === 'milk' && !p.got && p.x === MILKPOS.desk[0])) addPick('milk', ...MILKPOS.desk); sub(G.S.tip ? `増援まで${nx.gap}秒。今のうちに校庭で武器をさがせ！` : `増援まで${nx.gap}秒。今のうちに準備しよう`, 4.5); sfx.pick(); } else { if (G.gap - G.t < 4 && !G.warned) { G.warned = 1; sfx.warn(); } if (G.t > G.gap) { AU.bgm = G.S.boss ? 3 : 2; spawnWave(G.wave + 1); } } }
     }
-  } else if (G.phase === 'win') { G.t2 += dt; if (G.t2 > .35) G.ts = 1; if (G.t2 > .4 && !G.cheer) { G.cheer = 1; } if (G.t2 > 1.9 && !G.done) { G.done = 1; finish(3); } }
+  } else if (G.phase === 'win') { G.t2 += dt; if (G.t2 > .35) G.ts = 1; if (G.t2 > .4 && !G.cheer) { G.cheer = 1; } if (G.t2 > 1.9 && !G.done) { if (G.S.boss) startEnding(); else { G.done = 1; finish(3); } } }
   else if (G.phase === 'down') { G.t2 += dt; P.roll = lerp(P.roll, 1, 1 - Math.exp(-5 * dt)); if (G.t2 > .9) { G.ts = 1; } if (G.t2 > 1.9) { G.phase = 'spect'; G.specT = 0; G.ts = 2.2; sub('みんながプール横の門までにげきればクリア！', 60); } }
   else if (G.phase === 'spect') {
     G.specT += dt; const kids = G.kids.filter(k => !k.adult), T = G.teacher, caught = kids.some(k => k.st === 'caught'), all = kids.every(k => k.st === 'safe'), tEnd = T.st === 'safe' || T.st === 'caught' || T.st === 'ko';
@@ -1178,6 +1216,66 @@ function update(dt) {
 }
 
 
+/* --- エンディング：保健の先生がほれる --- */
+const EO = { x: 0, z: 26 }, hearts = [];
+let NU = null, HE = null;
+function initHearts() { for (let i = 0; i < 32; i++) { const q = new THREE.Sprite(new THREE.SpriteMaterial({ map: heartTex(), transparent: true, depthTest: false, depthWrite: false })); q.visible = false; q.renderOrder = 18; scene.add(q); hearts.push({ s: q, t: 9, l: 1, vx: 0, vy: 0, w: 0, sz: .3 }); } }
+function loveHeart(x, y, z, sz) { const h = hearts.find(q => q.t >= q.l) || hearts[0]; h.t = 0; h.l = rnd(1.5, 2.2); h.vx = rnd(-.35, .35); h.vy = rnd(.7, 1.2); h.w = rnd(TAU); h.sz = sz * rnd(.7, 1.15); h.x0 = x + rnd(-.12, .12); h.z0 = z; h.y0 = y; h.s.visible = true; h.s.position.set(h.x0, y, z); }
+function upHearts(dt) { for (const h of hearts) if (h.s.visible) { h.t += dt; if (h.t >= h.l) { h.s.visible = false; continue; } const k = h.t / h.l; h.s.position.set(h.x0 + h.vx * h.t + Math.sin(h.w + h.t * 4) * .1, h.y0 + h.vy * h.t, h.z0); const z = h.sz * Math.min(1, h.t * 5) * (1 - k * .25); h.s.scale.set(z, z, 1); h.s.material.opacity = Math.min(1, (1 - k) * 2.2); h.s.material.rotation = Math.sin(h.w + h.t * 3) * .25; } }
+function startEnding() {
+  const E = G.end = { t: 0, hug: 0, nx: 0, ph: 0, sk: 0, said: {} }; G.phase = 'ending'; G.ts = 1; G.done = 1; setSky('sunset'); AU.bgm = 0; resetInput(); if (document.pointerLockElement) document.exitPointerLock();
+  for (const b of bubbles) { b.s.visible = false; b.t = 0; b.o = null; } for (const f of fxs) f.s.visible = false;
+  $('hud').classList.remove('on'); $('endf').classList.remove('on'); $('endc').classList.remove('go'); $('endk').classList.add('on');
+  if (!NU) { NU = { adult: 1, m: makeNurse(), x: 9, y: 0, z: EO.z - 1.2, yaw: -PI / 2, ph: 0, t: 0, fl: 0, id: 99, h: 1.85 }; scene.add(NU.m.g); }
+  NU.m.g.visible = false; NU.x = 9; NU.z = EO.z - 1.2; NU.yaw = -PI / 2; NU.ph = 0;
+  HE = { x: -1.8, y: 0, z: EO.z, h: 1.5 }; E.hy = PI;
+  const list = G.kids.filter(k => !k.adult), n = list.length; E.crowd = [...list.slice(0, 6), G.teacher, ...list.slice(6)];
+  E.crowd.forEach((k, i) => { const row = i < 10 ? 0 : 1, a = (row ? 22 + (i - 10) * 27 : 12 + i * 17.5) * PI / 180, r = row ? 6.1 : 4.4; k.x = EO.x + Math.cos(a) * r; k.z = EO.z + .8 + Math.sin(a) * r; k.y = 0; k.yaw = Math.atan2(EO.x - k.x, EO.z - k.z); k.pose = k.adult ? 'wave' : ['cheer', 'clap', 'wave'][i % 3]; k.m.g.visible = true; k.m.g.scale.y = k.m.g.scale.x; k.fl = 0; k.t = rnd(5); k.ph = rnd(TAU); k.m.g.rotation.x = 0; k.m.b.rotation.x = 0; k.m.g.position.set(k.x, 0, k.z); k.m.g.rotation.y = k.yaw; });
+  if (PA) { for (const q in PA.m.guns) PA.m.guns[q].visible = false; PA.m.g.visible = true; PA.near = false; PA.m.g.rotation.x = 0; }
+  sfx.chime();
+}
+function endEnding() { $('endk').classList.remove('on'); $('endf').classList.remove('on'); $('endc').classList.remove('go'); for (const h of hearts) h.s.visible = false; if (NU) NU.m.g.visible = false; if (G.end) G.end.over = 1; }
+function upEnding(dt) {
+  const E = G.end, A = PA, hm = A.m, nm = NU.m; E.t += dt; const t = E.t, sm = (a, b, x) => { const u = clamp((x - a) / (b - a), 0, 1); return u * u * (3 - 2 * u); }, once = (k, at, f) => { if (t >= at && !E.said[k]) { E.said[k] = 1; f(); } };
+  /* 主人公 */
+  const hx0 = -1.8, hx = lerp(hx0, -.34, sm(7.6, 8.7, t)); HE.x = hx; HE.z = EO.z; HE.y = 0;
+  const faceN = sm(3.6, 4.6, t); E.hy = lerp(PI, PI / 2, faceN); hm.g.position.set(hx, 0, EO.z); hm.g.rotation.y = E.hy; hm.g.rotation.x = 0;
+  poseKid(A, 'stand', t > 7.6 && t < 8.7 ? 1.4 : 0, dt); hm.b.rotation.y = 0; hm.bag.position.set(0, 0, 0); hm.bag.rotation.y = 0;
+  if (t < 3.6) { hm.aR.rotation.x = -.2; hm.aL.rotation.x = 0; hm.b.rotation.y = Math.sin(t * 1.3) * .08; }
+  /* 保健の先生 */
+  const walk = sm(1.5, 5.0, t), nx = lerp(9, 1.28, walk), arrive = sm(7.6, 8.7, t), nxx = lerp(nx, .34, arrive); NU.x = nxx; NU.z = lerp(EO.z - 1.2, EO.z, walk); NU.yaw = lerp(-PI / 2 - .25, -PI / 2, walk);
+  NU.m.g.visible = t >= 1.5; const nsp = t > 1.5 && t < 5.0 ? 3.1 : t > 7.6 && t < 8.7 ? 1.3 : 0;
+  poseKid(NU, 'stand', nsp, dt); nm.g.position.set(NU.x, 0, NU.z); nm.g.rotation.y = NU.yaw;
+  /* 抱きつき */
+  const hug = sm(8.2, 9.0, t); if (hug > 0) { for (const [m, lz, rz, ln] of [[hm, -.25, .25, .06], [nm, -.2, .2, .32]]) { m.aL.rotation.x = m.aR.rotation.x = lerp(m.aL.rotation.x, -1.35, hug); m.aL.rotation.z = lerp(m.aL.rotation.z, lz, hug); m.aR.rotation.z = lerp(m.aR.rotation.z, rz, hug); m.b.rotation.x = lerp(m.b.rotation.x, ln, hug); } }
+  else if (t > 5.0 && t < 7.6) { nm.aL.rotation.x = -.5; nm.aR.rotation.x = -.5; nm.aL.rotation.z = -.55; nm.aR.rotation.z = .55; nm.b.rotation.x = .08; }   // もじもじ
+  if (t > 5.0 && t < 7.6) { nm.b.rotation.z = Math.sin(t * 5) * .03; }
+  /* みんな */
+  for (const k of E.crowd) { k.t += dt; const m = k.m, p = k.pose; poseKid(k, p === 'clap' ? 'stand' : p, 0, dt); if (p === 'clap') { const c = Math.abs(Math.sin(k.t * 9 + k.id)); m.aL.rotation.x = m.aR.rotation.x = -1.3; m.aL.rotation.z = -(.05 + .28 * c); m.aR.rotation.z = .05 + .28 * c; } m.g.position.set(k.x, 0, k.z); m.g.rotation.y = k.yaw; }
+  /* セリフ */
+  const K = E.crowd, say1 = (i, s, d = 1.6) => say(K[i % K.length], s, d);
+  once('a1', .35, () => { say1(2, 'すごーい！'); say1(7, 'ありがとう！'); say(G.teacher, 'よくやった！', 1.8); });
+  once('a2', 1.2, () => { say1(4, 'かっこいい！'); say1(11, 'たすかった！'); });
+  once('a3', 2.5, () => say1(9, 'ヒーローだ！', 1.6));
+  once('n0', 3.7, () => { say1(5, 'あ、保健の先生だ！', 1.8); });
+  once('h1', 6.9, () => say(HE, 'えっ…？', 1.0));
+  once('n1', 5.2, () => say(NU, 'たくましい…！', 1.7));
+  once('n2', 8.0, () => say(NU, 'かっこいい…♡', 2.2));
+  once('c1', 9.0, () => { sfx.love(); setTimeout(() => sfx.star(2), 220); $('endc').textContent = 'ふたりは　つきあうことになりました♡'; $('endc').classList.add('go'); });
+  once('k1', 9.3, () => { say1(3, 'ひゅーひゅー！', 2.2); say1(8, 'おめでとう！', 2.2); say(G.teacher, 'あらあら…', 2.2); });
+  once('k2', 11.2, () => { say1(12, 'ラブラブ！', 2); say1(6, 'いいなー！', 2); });
+  if (t > 9.0) { E.nx -= dt; if (E.nx <= 0) { E.nx = .13; loveHeart(0, 1.3, EO.z, rnd(.45, .8)); } }
+  if (t > 8.9) for (const k of E.crowd) k.pose = k.id % 2 ? 'cheer' : 'clap';
+  if (t > 13.2 && !E.fade) { E.fade = 1; $('endf').classList.add('on'); }
+  upHearts(dt); upFx(dt);
+  if ((t > 14.3 || E.sk) && !E.over) { endEnding(); finish(3); }
+}
+function endCam() {
+  const t = G.end.t, sm = (a, b, x) => { const u = clamp((x - a) / (b - a), 0, 1); return u * u * (3 - 2 * u); }, u = sm(0, 8, t), v = sm(7.4, 10.2, t), w = Math.sin(t * .35) * .5;
+  const px = lerp(lerp(-7.2, -2.6, u), -.5, v) + w * (1 - v), py = lerp(lerp(3.1, 1.9, u), 1.45, v), pz = lerp(lerp(17.2, 20.6, u), 23.0, v);
+  const tx = lerp(lerp(.4, .5, u), 0, v), ty = lerp(lerp(1.7, 1.45, u), 1.4, v), tz = lerp(lerp(27.5, 26.8, u), EO.z, v);
+  cam.up.set(0, 1, 0); cam.position.set(px, py, pz); cam.lookAt(tx, ty, tz);
+}
 /* --- 三人称視点：主人公のからだ --- */
 let PA = null;
 function initAvatar() {
@@ -1187,7 +1285,7 @@ function initAvatar() {
   m.g.visible = false; m.g.scale.setScalar(1.1); scene.add(m.g); PA = { m, ph: 0, t: 0, id: 18, adult: 0, fl: 0, at: -1 };
 }
 function upAvatar(dt) {
-  if (!PA) return; const A = PA, m = A.m, show = save.view === 1 && G.phase !== 'title'; m.g.visible = show && !A.near; vm.recoil *= Math.exp(-11 * dt); if (!show) return;
+  if (!PA) return; const A = PA, m = A.m, show = (save.view === 1 || G.phase === 'ending') && G.phase !== 'title'; if (G.phase === 'ending') return; m.g.visible = show && !A.near; vm.recoil *= Math.exp(-11 * dt); if (!show) return;
   A.t += dt; const dead = P.hp <= 0, up = P.guarding && !dead, gun = P.w !== 'fist' && !dead && !up && !P.climbing, sp = P.moving > .6 ? P.moving : 0, an = P.anim;
   m.g.position.set(P.x, P.y, P.z); m.g.rotation.y = P.yaw;
   poseKid(A, dead ? 'ko' : up ? 'cower' : sp > 0 ? 'run' : 'stand', dead ? 0 : sp, dt);
@@ -1202,6 +1300,7 @@ function upAvatar(dt) {
 
 /* --- カメラと描画 --- */
 function upCamera(dt) {
+  if (G.phase === 'ending') { endCam(); return; }
   if (G.phase === 'title') { const a = G.t * .25; cam.position.set(.35 + Math.sin(a) * .22, 4.98 + Math.sin(a * .7) * .06, 1.55 + Math.cos(a * .8) * .2); cam.rotation.set(.13, 0, 0); cam.rotation.y = Math.atan2(-1.5 - cam.position.x, -2 - cam.position.z) + PI + TITLE_YAW(); return; }
   if (G.phase === 'spect') {
     const list = G.kids.filter(k => k.st === 'flee' || k.st === 'wait' || k.st === 'guide' || k.st === 'caught'); let k = G.look && list.includes(G.look) && G.look.st !== 'safe' ? G.look : list.sort((a, b) => (b.st === 'caught') - (a.st === 'caught') || hyp(a.x - GATE.x, a.z - GATE.z) - hyp(b.x - GATE.x, b.z - GATE.z))[0]; if (k) { if (G.look !== k) { G.look = k; G.cut = 1; } const inH = k.z < 4, bx = k.x - Math.sin(k.yaw) * 3.1, bz = k.z - Math.cos(k.yaw) * 3.1, y = k.y + (inH ? 2 : 2.6); const f = G.cut ? 1 : 1 - Math.exp(-3.5 * dt); G.cut = 0; cam.position.x = lerp(cam.position.x, inH ? clamp(bx, -14, 17.6) : bx, f); cam.position.y = lerp(cam.position.y, y, f); cam.position.z = lerp(cam.position.z, inH && k.x < 15 ? clamp(bz, k.z < -4 ? -6.7 : -3.7, k.z < -4 ? -4.3 : 3.6) : bz, f); cam.up.set(0, 1, 0); cam.lookAt(k.x, k.y + .75, k.z); } return;
@@ -1223,7 +1322,7 @@ function upCamera(dt) {
 }
 const TITLE_YAW = () => 0;
 const DM = new THREE.Matrix4();
-function upShadows() { let i = 0; const put = (x, y, z, r) => { if (i < 34) { DM.makeScale(r, 1, r).setPosition(x, y + .025, z); discIM.setMatrixAt(i++, DM); } }; for (const e of G.enemies) put(e.x, Math.max(baseH(e.x, e.z), e.air ? -9 : e.y), e.z, .5 * (e.T.scale || 1)); for (const k of G.kids) if (k.st !== 'safe') put(k.x, k.y, k.z, k.adult ? .48 : .32); if (save.view === 1 && G.phase !== 'title') put(P.x, P.y, P.z, .34); discIM.count = i; discIM.instanceMatrix.needsUpdate = true; }
+function upShadows() { let i = 0; const put = (x, y, z, r) => { if (i < 34) { DM.makeScale(r, 1, r).setPosition(x, y + .025, z); discIM.setMatrixAt(i++, DM); } }; for (const e of G.enemies) put(e.x, Math.max(baseH(e.x, e.z), e.air ? -9 : e.y), e.z, .5 * (e.T.scale || 1)); for (const k of G.kids) if (k.st !== 'safe' || G.phase === 'ending') put(k.x, k.y, k.z, k.adult ? .48 : .32); if (G.phase === 'ending') { put(HE.x, 0, HE.z, .38); put(NU.x, 0, NU.z, .48); } else if (save.view === 1 && G.phase !== 'title') put(P.x, P.y, P.z, .34); discIM.count = i; discIM.instanceMatrix.needsUpdate = true; }
 function upView(dt) {
   const v = vm, gun = P.w !== 'fist', A = P.anim; v.recoil *= Math.exp(-11 * dt); const bx = Math.sin(P.bob * 1.7) * .012, by = Math.abs(Math.cos(P.bob * 1.7)) * .012, up = P.guarding; ease(v, 'bagY', up ? 0 : -1, dt, 20); v.bag.visible = v.bagY > -.95; v.bag.position.set(0, -.34 + v.bagY * .7 + v.recoil * .03, -.62 + v.recoil * .09); v.bag.rotation.set(-.1 + v.recoil * .12, PI, 0);
   let Lx = -.25, Ly = -.235, Lz = -.5, Rx = .25, Ry = -.235, Rz = -.5, lr = [.12, -.22, 0], rr = [.12, .22, 0];
@@ -1236,7 +1335,7 @@ function upView(dt) {
 function draw(dt) {
   upAvatar(dt); upCamera(dt); upShadows(); world.sky.position.set(cam.position.x, 0, cam.position.z);
   if (rain.visible) { const inD = cam.position.z < 4.2; rain.position.set(cam.position.x, cam.position.y, inD ? 12 : cam.position.z); rain.children[0].position.y = -(G.t * 13 % 6); }
-  R3.clear(); R3.render(scene, cam); if (save.view !== 1 && G.phase !== 'title' && G.phase !== 'spect' && P.hp > 0) { upView(dt); R3.clearDepth(); R3.render(vm.sc, vm.cam); }
+  R3.clear(); R3.render(scene, cam); if (save.view !== 1 && G.phase !== 'title' && G.phase !== 'spect' && G.phase !== 'ending' && P.hp > 0) { upView(dt); R3.clearDepth(); R3.render(vm.sc, vm.cam); }
 }
 
 /* ===== 画面とボタン ===== */
@@ -1249,19 +1348,21 @@ let subT = 0; function sub(s, d = 2.8) { const e = $('subt'); e.textContent = s;
 let hurtA = 0; function hurtFx(rel) { hurtA = 1; $('hdir').style.transform = `rotate(${-rel}rad)`; }
 
 /* 記録 */
-const KEY = 'save-classmates-v2'; let save = { st: {}, mute: false, seen: 0, view: 0 };
-try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.st) save = Object.assign(save, s); } catch (e) {}
-{ const d = window.claude?.hot?.data; if (d && d.v === 2 && d.st) for (const k in d.st) save.st[k] = Math.max(save.st[k] || 0, d.st[k]); window.claude?.hot?.snapshot?.(() => ({ v: 2, st: save.st })); }
+const KEY = 'save-classmates-v2'; let save = { st: {}, mute: false, seen: 0, view: 1 };
+const migrate = st => { if (st && st[12] != null) { st[15] = Math.max(st[15] || 0, st[12]); delete st[12]; } };   // 旧版(12ステージ+ラスボス)のセーブを引きつぐ
+try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.st) { if (!(s.ver >= 3)) migrate(s.st); const old = !(s.ver >= 4); save = Object.assign(save, s); if (old) save.view = 1; } save.ver = 4; } catch (e) {}
+{ const d = window.claude?.hot?.data; if (d && d.st) { const st = Object.assign({}, d.st); if (d.v !== 3) migrate(st); for (const k in st) save.st[k] = Math.max(save.st[k] || 0, st[k]); } window.claude?.hot?.snapshot?.(() => ({ v: 3, st: save.st })); }
 const store = () => { try { localStorage.setItem(KEY, JSON.stringify(save)); } catch (e) {} };
+const bossOpen = () => !!save.st[NSTAGE - 1];
 const cleared = () => { let n = 0; for (let i = 0; i < NSTAGE; i++) if (save.st[i]) n++; return n; };
 
 function drawSelect() {
-  const tot = STAGES.reduce((a, s, i) => a + (save.st[i] || 0), 0), n = cleared(), open = n >= NSTAGE;
+  const tot = STAGES.reduce((a, s, i) => a + (save.st[i] || 0), 0), n = cleared(), open = bossOpen();
   $('tot').innerHTML = star(1) + `${tot} / ${STAGES.length * 3}`;
   $('grid').innerHTML = STAGES.map((s, i) => {
     const v = save.st[i] || 0, st = `<i>${[1, 2, 3].map(k => star(k <= v)).join('')}</i>`;
-    if (s.boss) return open ? `<button class="boss" data-s="${i}"><em><span class="big" style="font-size:26px;opacity:1">ラスボス</span>${st}</em><span>${s.sub}</span><mark>先生も参戦</mark></button>` : `<button class="boss lock" disabled><em><span class="big" style="font-size:26px;opacity:.7">？？？</span></em><span>${NSTAGE}ステージをすべてクリアすると開く。あと ${NSTAGE - n} ステージ</span></button>`;
-    return `<button data-s="${i}"><em>${i + 1}${st}</em><strong>${s.n}</strong><span>${s.sub}</span>${s.ally ? '<mark>先生も参戦</mark>' : ''}</button>`;
+    if (s.boss) return open ? `<button class="boss" data-s="${i}"><em><span class="big" style="font-size:26px;opacity:1">ラスボス</span>${st}</em><span>${s.sub}</span><mark>先生も参戦</mark><small>解放条件：ステージ${NSTAGE}をクリア（達成ずみ）</small></button>` : `<button class="boss lock" disabled><em><span class="big" style="font-size:26px;opacity:.7">？？？</span></em><small>解放条件：ステージ${NSTAGE}をクリアすること</small></button>`;
+    return `<button data-s="${i}"><em>${i + 1}${st}</em><strong>${s.n}</strong>${s.sub ? `<span>${s.sub}</span>` : ''}${s.ally ? '<mark>先生も参戦</mark>' : ''}</button>`;
   }).join('');
 }
 const muteLabel = () => { const t = AU.on ? '音 ON' : '音 OFF'; $('mm').textContent = t; $('pm').textContent = t; };
@@ -1282,18 +1383,18 @@ function startStage(n) {
 }
 const STAMP = { 3: ['たいへん', 'よくできました'], 2: ['よく', 'できました'], 1: ['がんばり', 'ました'], 0: ['もういちど', 'ちょうせん'] };
 function finish(n) {
-  const S = G.S, first = save.st[G.n] || 0, was = cleared(); if (n > first) { save.st[G.n] = n; store(); } AU.bgm = 0; const kids = G.kids.filter(k => !k.adult), out = kids.filter(k => k.st === 'safe').length; resetInput();
+  const S = G.S, first = save.st[G.n] || 0, was = bossOpen(); if (n > first) { save.st[G.n] = n; store(); } AU.bgm = 0; const kids = G.kids.filter(k => !k.adult), out = kids.filter(k => k.st === 'safe').length; resetInput();
   if (document.pointerLockElement) document.exitPointerLock(); mode = 'result'; show('res'); $('hud').classList.remove('on');
   $('rh').textContent = (S.boss ? 'ラスボス' : `ステージ${G.n + 1}`) + '　' + S.n; $('rst').innerHTML = [1, 2, 3].map(k => star(k <= n, ` style="animation-delay:${.15 + k * .2}s"`)).join(''); for (let i = 0; i < n; i++) setTimeout(() => sfx.star(i), 250 + i * 200);
-  const ts = { safe: 'にげられた', ko: '気絶', caught: 'つかまった' }[G.teacher.st] || (n === 3 ? '無事' : '校内に残った'), unlock = was < NSTAGE && cleared() >= NSTAGE;
+  const ts = { safe: 'にげられた', ko: '気絶', caught: 'つかまった' }[G.teacher.st] || (n === 3 ? '無事' : '校内に残った'), unlock = !was && bossOpen();
   $('rmsg').textContent = (n === 3 ? (S.boss ? 'テロリストのボスを撃退した。2年2組に、いつもの朝がもどってきた！' : 'テロリストを撃退した！ 2年2組はみんな無事だ。') : n === 2 ? '体力はつきたけれど、友だちも先生も全員にげられた。' : n === 1 ? '体力はつきたけれど、友だちは全員にげられた。先生は間に合わなかった。' : '友だちがにげおくれた。みんながにげる時間をかせごう。') + (unlock ? ' ラスボスが解放された！' : '');
   $('rtb').innerHTML = [['撃退', `${G.kills}人`], ['ひなんした友だち', `${out} / 15人`], ['先生', ts], ['体力', Math.ceil(P.hp)], ['時間', `${Math.floor(G.t / 60)}分${String(Math.floor(G.t % 60)).padStart(2, '0')}秒`]].map(([a, b]) => `<span>${a} <b>${b}</b></span>`).join('');
   const [a, b] = STAMP[n]; let pet = ''; for (let i = 0; i < 5; i++) pet += `<path transform="rotate(${i * 72} 80 80)" d="M80 80C40 62 42 22 69 6L80 19 91 6C118 22 120 62 80 80z"/>`;
   $('stamp').innerHTML = `<svg viewBox="0 0 160 160"><g fill="none" stroke="currentColor" stroke-width="5">${pet}</g><circle cx="80" cy="80" r="53" fill="#fffaf0"/><circle cx="80" cy="80" r="53" fill="none" stroke="currentColor" stroke-width="3"/><g fill="currentColor" text-anchor="middle" font-size="${n === 3 ? 13.500 : 17}"><text x="80" y="76">${a}</text><text x="80" y="98">${b}</text></g></svg>`; $('stamp').classList.remove('go'); void $('stamp').offsetWidth; $('stamp').classList.add('go');
   if (n === 3) setTimeout(() => mode === 'result' && sfx.chime(), 1000); else if (!n) sfx.lose();
-  const nx = G.n < NSTAGE - 1 ? G.n + 1 : G.n === NSTAGE - 1 && cleared() >= NSTAGE ? NSTAGE : -1; $('rn').style.display = n && nx >= 0 ? '' : 'none'; $('rn').textContent = nx === NSTAGE ? 'ラスボスへ' : '次のステージ'; $('rn').onclick = () => { sfx.ui(); startStage(nx); }; $('ra').className = n && nx >= 0 ? '' : 'go';
+  const nx = G.n < NSTAGE - 1 ? G.n + 1 : G.n === NSTAGE - 1 && bossOpen() ? NSTAGE : -1; $('rn').style.display = n && nx >= 0 ? '' : 'none'; $('rn').textContent = nx === NSTAGE ? 'ラスボスへ' : '次のステージ'; $('rn').onclick = () => { sfx.ui(); startStage(nx); }; $('ra').className = n && nx >= 0 ? '' : 'go';
 }
-function pause(on) { if (on && mode === 'play') { mode = 'pause'; resetInput(); viewLabel(); show('pau'); if (document.pointerLockElement) document.exitPointerLock(); AU.hold = AU.bgm; AU.bgm = 0; } else if (!on && mode === 'pause') { mode = 'play'; show(''); AU.bgm = AU.hold || 0; } }
+function pause(on) { if (on && mode === 'play' && G.phase !== 'ending') { mode = 'pause'; resetInput(); viewLabel(); show('pau'); if (document.pointerLockElement) document.exitPointerLock(); AU.hold = AU.bgm; AU.bgm = 0; } else if (!on && mode === 'pause') { mode = 'play'; show(''); AU.bgm = AU.hold || 0; } }
 
 /* HUD */
 const ICON = { fist: '<path d="M5 9.500a2 2 0 0 1 2-2h.5V6a2 2 0 0 1 3.700-1 2 2 0 0 1 3.300.6 2 2 0 0 1 3.300 1 2 2 0 0 1 2.700 1.900V14c0 4-2.600 7-6.500 7h-2.500c-2 0-3.600-.9-4.800-2.600L3.500 14a1.700 1.700 0 0 1 1.500-2.600z"/>', gun: '<path d="M2 6h19v5h-3l-.500 2h-6l-1.500 7H4.500L7 12H2z"/>' };
@@ -1348,6 +1449,7 @@ function initInput() {
   addEventListener('keydown', e => { if (e.repeat) return; if (mode === 'play') { if (['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.code)) e.preventDefault(); if (e.code === 'Escape' || e.code === 'KeyP') return pause(true); keys.add(e.code); K(); if (e.code === 'Space' || e.code === 'KeyJ') I.atk = I.atkP = true; if (e.code === 'ShiftLeft' || e.code === 'KeyK') I.grd = true; if (e.code === 'KeyQ') I.sw = true; } else if (mode === 'title' && (e.code === 'Enter' || e.code === 'Space')) $('title').click(); });
   addEventListener('keyup', e => { if (!keys.delete(e.code)) return; K(); if (e.code === 'Space' || e.code === 'KeyJ') I.atk = false; if (e.code === 'ShiftLeft' || e.code === 'KeyK') I.grd = false; });
   const on = (id, f) => $(id).addEventListener('click', () => { audioOn(); sfx.ui(); f(); });
+  $('endk').addEventListener('pointerdown', e => { e.preventDefault(); if (G.phase === 'ending' && G.end && G.end.t > 1.5) G.end.sk = 1; });
   $('title').addEventListener('click', () => { if (mode !== 'title') return; audioOn(); sfx.chime(); toSelect(); }); on('bk', toTitle); on('pz', () => pause(true)); on('pc', () => pause(false)); on('pr', () => startStage(G.n)); on('ps', toSelect); on('rs', toSelect); on('ra', () => startStage(G.n));
   on('mb', () => { viewLabel(); muteLabel(); $('menu').classList.add('on'); }); on('mx', () => $('menu').classList.remove('on')); on('mh', () => { $('menu').classList.remove('on'); helpBack = 'sel'; show('help'); }); on('mv', () => setView(1 - (save.view || 0))); on('pv', () => setView(1 - (save.view || 0))); on('mm', () => setMute(AU.on)); on('ph', () => { helpBack = 'pau'; show('help'); }); on('hx', () => show(helpBack)); on('pm', () => setMute(AU.on));
   $('grid').addEventListener('click', e => { const b = e.target.closest('[data-s]'); if (b) { audioOn(); sfx.ui(); startStage(+b.dataset.s); } });
